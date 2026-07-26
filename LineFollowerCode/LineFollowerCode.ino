@@ -25,11 +25,6 @@ float lastError = 0;
 // -1 = LEFT, 1 = RIGHT
 int lastDir = 0;
 
-/* ================= FIX #1 =================
-   stopStartTime was USED but NEVER DECLARED.
-   This caused the compilation error.
-   Correct type for millis() timing is unsigned long.
-*/
 unsigned long stopStartTime = 0;   // <-- FIXED
 
 // ================= MOTOR CONTROL =================
@@ -160,7 +155,6 @@ void loop() {
   }
 
   
-
   // -------- 6. LOST LINE RECOVERY --------
   if (blackCount == 0) {
     if (lastDir == -1) setMotor(-180, 180);
@@ -178,12 +172,5 @@ void loop() {
   correction = constrain(correction, -255, 255);
 
   setMotor(baseSpeed + correction, baseSpeed - correction);
-}void setup() {
-  // put your setup code here, to run once:
-
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-
-}
